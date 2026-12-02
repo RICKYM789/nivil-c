@@ -26,25 +26,25 @@ export const INSTAGRAM_REELS: ReelAsset[] = [
   },
   {
     id: 'shammenareel',
-    title: 'Shammena Reel',
+    title: 'Talking Head Reel 01',
     src: '/videos/projects/shammenareel.MP4',
     url: 'https://www.instagram.com/reel/DLUhu0fzp1h/?igsi=MXJnb2g1MnBvN3FrcQ==',
   },
   {
     id: 'kaviyareel',
-    title: 'Kaviya Reel',
+    title: 'Influencer Reel 01',
     src: '/videos/projects/kaviyareel.MP4',
     url: 'https://www.instagram.com/reel/Cz1AOS0Jsoz/?igsi=MTdydzNnYXlhbXNybg==',
   },
   {
     id: 'shameenareel',
-    title: 'Shameena Reel',
+    title: 'Talking Head Reel 02',
     src: '/videos/projects/shameenareel.MP4',
     url: 'https://www.instagram.com/reel/DP8rG_qEyMg/?igsi=MXZycWhrbDNza2o2cg==',
   },
   {
     id: 'srishtireel',
-    title: 'Srishti Reel',
+    title: 'Influencer Reel 02',
     src: '/videos/projects/srishtireel.MP4',
     url: 'https://www.instagram.com/reel/DaIPGsXqqZk/?igsi=d3VjZnRnaTk1ZG9h',
   },
@@ -62,7 +62,7 @@ export const INSTAGRAM_REELS: ReelAsset[] = [
   },
   {
     id: 'reels',
-    title: 'Reel Collection',
+    title: 'Talking Head Reel 03',
     src: '/videos/projects/reels.MP4',
     url: 'https://www.instagram.com/reel/DSrHlvxE4nl/?igsi=MWgzZWFnZ3lsZjlyYw==',
   },
@@ -90,7 +90,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
   {
     slug: 'wedding-professional',
     number: '03',
-    title: 'WEDDING & PROFESSIONAL',
+    title: 'WEDDING & SPECIAL OCCASIONS',
     eyebrow: 'Weddings/Special Occasions',
     description: 'Celebratory storytelling and professional brand content with cinematic grading.',
     cover: '/images/projects/wedding11.jpeg',
@@ -117,7 +117,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
   {
     slug: 'insta-reels',
     number: '06',
-    title: 'PERSONAL BRANDING & TALKING HEADS',
+    title: 'PERSONAL BRANDING',
     eyebrow: 'Founder Content / Social',
     description: 'Vertical personal branding videos and talking-head reels designed to build trust, authority and warm audience connection.',
     cover: '/images/projects/freelc.jpeg',

@@ -23,7 +23,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL('https://lumesandchromes.com'),
   title: {
-    default: 'Lumes & Chromes | Photography, Film & Content Studio',
+    default: 'Lumes & Chromes | Photography & video production',
     template: '%s | Lumes & Chromes',
   },
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: 'Lumes & Chromes | Photography, Film & Content Studio',
+    title: 'Lumes & Chromes | Photography & video production',
     description:
       'Chennai-based visual storytelling studio creating photography, films, branded content and social media experiences.',
     url: '/',
@@ -67,13 +67,13 @@ export const metadata: Metadata = {
         url: '/images/hero-poster.svg',
         width: 1200,
         height: 630,
-        alt: 'Lumes & Chromes Studio'
+        alt: 'Lumes & Chromes Photography & video production'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lumes & Chromes | Photography, Film & Content Studio',
+    title: 'Lumes & Chromes | Photography & video production',
     description:
       'Chennai-based visual storytelling studio creating photography, films, branded content and social media experiences.',
     images: ['/images/hero-poster.svg'],
