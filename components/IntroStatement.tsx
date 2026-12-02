@@ -7,7 +7,7 @@ export default function IntroStatement() {
   return (
     <section className="relative w-full overflow-hidden bg-[#000000] py-20 md:py-28 px-6 md:px-12 border-b border-[#151515]">
       <Image
-        src='/images/projects/Kovil Kulam abi-60.jpg.jpeg'
+        src='/images/projects/kkbg.jpeg'
         alt=""
         fill
         sizes="100vw"

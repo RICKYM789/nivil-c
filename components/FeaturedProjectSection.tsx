@@ -27,7 +27,7 @@ export default function FeaturedProjectSection() {
             <img
               src={project.thumbnail}
               alt={project.title}
-              className="w-full h-full object-cover contrast-125 group-hover:scale-105 transition-all duration-1000 ease-out"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
               style={{ objectPosition: 'center 35%' }}
             />
 
