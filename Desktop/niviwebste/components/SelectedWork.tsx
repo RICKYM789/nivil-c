@@ -20,22 +20,28 @@ const ALL_CARDS = [...WORK_CATEGORIES, FREELANCE_CARD];
 export default function SelectedWork() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showFreelanceList, setShowFreelanceList] = useState(false);
+  const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
+  const [isImageHovered, setIsImageHovered] = useState(false);
   const totalCards = ALL_CARDS.length;
 
-  // Auto-slide every 3 seconds (3000ms) unconditionally
+  // Auto-slide every 3 seconds until a collection is selected, or while an image is hovered.
   useEffect(() => {
-    const timer = setInterval(() => {
+    if (isAutoPlayPaused || isImageHovered) return;
+
+    const timer = window.setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % totalCards);
     }, 3000);
 
-    return () => clearInterval(timer);
-  }, [totalCards]);
+    return () => window.clearInterval(timer);
+  }, [isAutoPlayPaused, isImageHovered, totalCards]);
 
   const handlePrev = () => {
+    setIsAutoPlayPaused(true);
     setCurrentIndex((prev) => (prev - 1 + totalCards) % totalCards);
   };
 
   const handleNext = () => {
+    setIsAutoPlayPaused(true);
     setCurrentIndex((prev) => (prev + 1) % totalCards);
   };
 
@@ -75,7 +81,10 @@ export default function SelectedWork() {
             return (
               <button
                 key={cat.slug}
-                onClick={() => setCurrentIndex(idx)}
+                onClick={() => {
+                  setIsAutoPlayPaused(true);
+                  setCurrentIndex(idx);
+                }}
                 className={`font-mono text-xs tracking-wider uppercase px-4 py-2.5 border transition-all duration-300 flex items-center space-x-2 ${
                   isActive
                     ? 'bg-[#FFFFFF] text-[#000000] border-[#FFFFFF] font-bold shadow-lg'
@@ -97,6 +106,7 @@ export default function SelectedWork() {
             <div
               key={currentIndex}
               className="h-full bg-[#FFFFFF] w-full animate-[carouselProgress_3s_linear]"
+              style={{ animationPlayState: isAutoPlayPaused || isImageHovered ? 'paused' : 'running' }}
             />
           </div>
 
@@ -155,7 +165,11 @@ export default function SelectedWork() {
                     data-cursor-text={isCenter ? 'VIEW' : 'FOCUS'}
                   >
                     {/* Cover Image (Original Aspect 4/5) */}
-                    <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#101010]">
+                    <div
+                      className="relative w-full aspect-[4/5] overflow-hidden bg-[#101010]"
+                      onMouseEnter={() => setIsImageHovered(true)}
+                      onMouseLeave={() => setIsImageHovered(false)}
+                    >
                       <img
                         src={category.cover}
                         alt={category.title}
@@ -194,7 +208,7 @@ export default function SelectedWork() {
           {/* Carousel Navigation Footer */}
           <div className="pt-6 border-t border-[#151515] flex items-center justify-between">
             <span className="font-mono text-[11px] text-[#777777] tracking-widest uppercase">
-              AUTO-SLIDES EVERY 3S [ LEFT: 3/4 • CENTER: FULL • RIGHT: 3/4 ]
+              {isAutoPlayPaused || isImageHovered ? 'AUTO-SLIDES PAUSED' : 'AUTO-SLIDES EVERY 3S'} [ LEFT: 3/4 • CENTER: FULL • RIGHT: 3/4 ]
             </span>
             <div className="flex items-center space-x-3">
               <button
