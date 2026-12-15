@@ -5,8 +5,9 @@ export interface Project {
   subtitle: string;
   category: 'COMMERCIAL' | 'SOCIAL' | 'FILMS' | 'EVENTS' | 'FASHION' | 'PERSONAL';
   categoryLabel: string;
-  mediaType: 'image';
+  mediaType: 'image' | 'video';
   thumbnail: string;
+  videoSrc?: string;
   externalUrl: string;
   year: string;
   featured: boolean;
@@ -46,14 +47,15 @@ export const PROJECTS: Project[] = [
   {
     id: 'fake-sangeet',
     number: '02',
-    title: 'Fake Sangeet',
+    title: 'A Cinematic Trailer',
     subtitle: 'Conceptual visual piece blending tradition, music, and cinematic aesthetic.',
     category: 'FILMS',
     categoryLabel: 'Event / Creative Film',
-    mediaType: 'image',
+    mediaType: 'video',
     thumbnail: '/images/projects/fsbg.jpeg',
+    videoSrc: '/videos/projects/euphoria-promo.mp4',
     externalUrl: 'https://www.instagram.com/reels/DYhMJTFPfmS/',
-    year: '2024',
+    year: '2026',
     featured: true,
     platform: 'Instagram',
     client: 'Lumes & Chromes Studio',

@@ -23,13 +23,26 @@ export default function FeaturedProjectSection() {
             data-cursor="project"
             data-cursor-text="VIEW"
           >
-            {/* Horizontal Cover Image */}
-            <img
-              src={project.thumbnail}
-              alt={project.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
-              style={{ objectPosition: 'center 35%' }}
-            />
+            {/* Horizontal Cover Media */}
+            {project.mediaType === 'video' && project.videoSrc ? (
+              <video
+                src={project.videoSrc}
+                poster={project.thumbnail}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+              />
+            ) : (
+              <img
+                src={project.thumbnail}
+                alt={project.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                style={{ objectPosition: 'center 35%' }}
+              />
+            )}
 
             {/* Dark Vignette Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/30 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500" />
