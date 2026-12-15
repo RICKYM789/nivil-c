@@ -15,7 +15,7 @@ export default function IntroStatement() {
         className="object-cover opacity-75"
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/35" aria-hidden="true" />
       <div className="relative z-10 max-w-[1800px] mx-auto">
         {/* Section Label */}
         <motion.div
@@ -37,11 +37,11 @@ export default function IntroStatement() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="max-w-6xl"
         >
-          <h2 className="font-editorial-headline text-[#F2F2F2] leading-none mb-12">
+          <h2 className="font-editorial-headline text-[#F2F2F2] leading-none mb-12 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             WE DON&apos;T JUST <br />
             <span className="text-[#FFFFFF]">CAPTURE MOMENTS.</span> <br />
             WE CREATE WHAT <br />
-            <span className="text-[#777777]">PEOPLE REMEMBER.</span>
+            <span className="text-[#D4D4D4]">PEOPLE REMEMBER.</span>
           </h2>
         </motion.div>
 

@@ -109,7 +109,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="font-mono text-xs md:text-sm tracking-[0.3em] uppercase text-[#777777] max-w-xl pl-1 md:pl-16"
             >
-              PHOTOGRAPHY / FILMS / CONTENT CREATION STUDIO
+              PHOTOGRAPHY / FILMS / CONTENT CREATION
             </motion.p>
           </div>
         </div>

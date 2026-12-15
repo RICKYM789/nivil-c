@@ -166,16 +166,29 @@ export default function CategoryWork({ category }: { category: WorkCategory | un
               className="group overflow-hidden border border-[#151515] bg-[#080808]"
             >
               <div className="relative aspect-[9/16] overflow-hidden bg-[#101010]">
-                <video
-                  className="h-full w-full object-cover"
-                  src={reel.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent" />
+                {reel.src ? (
+                  <>
+                    <video
+                      className="h-full w-full object-cover"
+                      src={reel.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent" />
+                  </>
+                ) : reel.embedUrl ? (
+                  <iframe
+                    src={reel.embedUrl}
+                    title={reel.title}
+                    className="h-full w-full border-0 bg-[#101010]"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                ) : null}
               </div>
 
               <div className="p-5 border-t border-[#151515]">

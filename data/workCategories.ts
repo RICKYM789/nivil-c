@@ -13,7 +13,8 @@ export interface WorkCategory {
 export interface ReelAsset {
   id: string;
   title: string;
-  src: string;
+  src?: string;
+  embedUrl?: string;
   url: string;
 }
 
@@ -38,7 +39,7 @@ export const INSTAGRAM_REELS: ReelAsset[] = [
   },
   {
     id: 'shameenareel',
-    title: 'Talking Head Reel 02',
+    title: 'Fitness Montage Reel',
     src: '/videos/projects/shameenareel.MP4',
     url: 'https://www.instagram.com/reel/DP8rG_qEyMg/?igsi=MXZycWhrbDNza2o2cg==',
   },
@@ -65,6 +66,24 @@ export const INSTAGRAM_REELS: ReelAsset[] = [
     title: 'Talking Head Reel 03',
     src: '/videos/projects/reels.MP4',
     url: 'https://www.instagram.com/reel/DSrHlvxE4nl/?igsi=MWgzZWFnZ3lsZjlyYw==',
+  },
+  {
+    id: 'event-promo-reel-1',
+    title: 'Event Promo Reel 1',
+    embedUrl: 'https://www.instagram.com/reel/De_iILoS0nD/embed/',
+    url: 'https://www.instagram.com/share/BAiWffezs5',
+  },
+  {
+    id: 'event-promo-reel-2',
+    title: 'Event Promo Reel 2',
+    embedUrl: 'https://www.instagram.com/reel/Dc0p5MDB9NY/embed/',
+    url: 'https://www.instagram.com/share/BAEdRvBa6S',
+  },
+  {
+    id: 'cinematic-trailer-event-promo',
+    title: 'Cinematic Trailer for Event (Promo)',
+    embedUrl: 'https://www.instagram.com/reel/DeZdTwzJgGB/embed/',
+    url: 'https://www.instagram.com/reel/DeZdTwzJgGB/?hvrq=dzJtMnpyY2N4djZp',
   },
 ];
 

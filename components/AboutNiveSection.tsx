@@ -87,8 +87,8 @@ export default function AboutNiveSection() {
                   KEY PHILOSOPHY
                 </span>
                 <span className="font-editorial-headline text-[#FFFFFF] block">
-                  Premium Quality <br />
-                  <span className="text-[#777777]">Affordable Pricing.</span>
+                  STRONG VISUALS <br />
+                  <span className="text-[#777777]">RELIABLE PRODUCTION</span>
                 </span>
               </div>
             </motion.div>

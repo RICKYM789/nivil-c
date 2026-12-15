@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -22,9 +22,10 @@ export default function SelectedWork() {
   const [showFreelanceList, setShowFreelanceList] = useState(false);
   const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
   const [isImageHovered, setIsImageHovered] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const totalCards = ALL_CARDS.length;
 
-  // Auto-slide every 3 seconds until a collection is selected, or while an image is hovered.
+  // Auto-slide every 3 seconds until interacted with, or while an image is hovered on desktop.
   useEffect(() => {
     if (isAutoPlayPaused || isImageHovered) return;
 
@@ -43,6 +44,26 @@ export default function SelectedWork() {
   const handleNext = () => {
     setIsAutoPlayPaused(true);
     setCurrentIndex((prev) => (prev + 1) % totalCards);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsAutoPlayPaused(true);
+    setIsImageHovered(false);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (typeof endX === 'number') {
+      const deltaX = endX - touchStartX.current;
+      if (deltaX > 40) {
+        handlePrev();
+      } else if (deltaX < -40) {
+        handleNext();
+      }
+    }
+    touchStartX.current = null;
   };
 
   const activeCategory = WORK_CATEGORIES[currentIndex];
@@ -100,7 +121,12 @@ export default function SelectedWork() {
         </div>
 
         {/* 3-CARD CENTER-FOCUSED CAROUSEL (AUTO-SLIDES EVERY 3 SECONDS) */}
-        <div className="relative w-full border border-[#222222] bg-[#080808] p-6 md:p-10 overflow-hidden shadow-2xl">
+        <div
+          className="relative w-full border border-[#222222] bg-[#080808] p-6 md:p-10 overflow-hidden shadow-2xl"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onClick={() => setIsAutoPlayPaused(true)}
+        >
           {/* Animated 3s Progress Line */}
           <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#151515] overflow-hidden z-30">
             <div
@@ -144,6 +170,7 @@ export default function SelectedWork() {
                     isCenter ? 'pointer-events-auto' : 'pointer-events-auto hover:opacity-90'
                   }`}
                   onClick={() => {
+                    setIsAutoPlayPaused(true);
                     if (isLeft) handlePrev();
                     if (isRight) handleNext();
                   }}
@@ -154,6 +181,7 @@ export default function SelectedWork() {
                       isCenter ? 'border-[#333333] shadow-2xl' : 'border-[#151515] hover:border-[#333333]'
                     }`}
                     onClick={(e) => {
+                      setIsAutoPlayPaused(true);
                       if (!isCenter) {
                         e.preventDefault(); // Click side cards to focus center
                       } else if (category.slug === 'freelance') {
@@ -167,8 +195,12 @@ export default function SelectedWork() {
                     {/* Cover Image (Original Aspect 4/5) */}
                     <div
                       className="relative w-full aspect-[4/5] overflow-hidden bg-[#101010]"
-                      onMouseEnter={() => setIsImageHovered(true)}
-                      onMouseLeave={() => setIsImageHovered(false)}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== 'touch') setIsImageHovered(true);
+                      }}
+                      onPointerLeave={(e) => {
+                        if (e.pointerType !== 'touch') setIsImageHovered(false);
+                      }}
                     >
                       <img
                         src={category.cover}
@@ -209,10 +241,19 @@ export default function SelectedWork() {
           </div>
 
           {/* Carousel Navigation Footer */}
-          <div className="pt-6 border-t border-[#151515] flex items-center justify-between">
-            <span className="font-mono text-[11px] text-[#777777] tracking-widest uppercase">
-              {isAutoPlayPaused || isImageHovered ? 'AUTO-SLIDES PAUSED' : 'AUTO-SLIDES EVERY 3S'} [ LEFT: 3/4 • CENTER: FULL • RIGHT: 3/4 ]
-            </span>
+          <div className="pt-6 border-t border-[#151515] flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsAutoPlayPaused((prev) => !prev);
+              }}
+              className="font-mono text-[11px] text-[#777777] hover:text-[#FFFFFF] tracking-widest uppercase text-left transition-colors"
+              data-cursor="hover"
+            >
+              {isAutoPlayPaused || isImageHovered ? 'AUTO-SLIDES PAUSED • TAP TO RESUME' : 'AUTO-SLIDES EVERY 3S • TAP TO PAUSE'}
+              <span className="hidden sm:inline"> [ LEFT: 3/4 • CENTER: FULL • RIGHT: 3/4 ]</span>
+            </button>
             <div className="flex items-center space-x-3">
               <button
                 onClick={handlePrev}
